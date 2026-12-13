@@ -22,9 +22,8 @@ La tabla `herramientas` almacena el nombre y el stock de cada producto. La base 
 | 2 | `mostrar_inventario` | Lista todas las herramientas con su stock |
 | 3 | `consultar_stock` | Busca una herramienta por nombre y muestra su stock |
 | 4 | `reporte_agotados` | Lista las herramientas con stock cero |
-| 5 | `alta_producto` | Agrega una herramienta nueva |
-| 6 | `actualizar_stock` | Registra una venta o un ingreso de unidades |
-| 7 | (en `main`) | Sale del programa |
+| 5 | `gestionar_producto` | Si existe, permite actualizar el stock; si no, ofrece darlo de alta |
+| 6 | (en `main`) | Sale del programa |
 
 ## Estructura del proyecto
 
@@ -39,7 +38,7 @@ La tabla `herramientas` almacena el nombre y el stock de cada producto. La base 
 
 - Las reglas de negocio (nombre vacío o duplicado, stock negativo, unidades menores o iguales a cero, venta mayor al stock, opción fuera de rango) se validan con `raise ValueError`.
 - Las conversiones a entero se capturan con `try/except`.
-- En la opción 1 el error se captura dentro de la función y se vuelve a pedir solo el dato inválido. En las opciones 3, 5 y 6 el error sube hasta el `except` de `main()`, que muestra el motivo y vuelve al menú.
+- En la opción 1 el error se captura dentro de la función y se vuelve a pedir solo el dato inválido. En las opciones 3 y 5 el error sube hasta el `except` de `main()`, que muestra el motivo y vuelve al menú.
 - Los casos informativos (inventario vacío, herramienta inexistente, tipo de movimiento inválido) se resuelven con una condición y un mensaje.
 - Un dato inválido nunca deja datos a medias ni modifica el stock.
 

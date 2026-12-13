@@ -21,7 +21,7 @@ def mostrar_inventario(conexion):
     print('--- Inventario ---')
     for producto in inventario:
         print(f"{producto['herramienta']}: {producto['cantidad']} unidades")
-    input("Presione una tecla para continuar...")
+    input("Presione Enter para volver al menu!")
 
 
 def reporte_agotados(conexion):
@@ -43,7 +43,7 @@ def reporte_agotados(conexion):
 
     if not hay_agotados:
         print('Ninguna herramienta tiene stock cero.')
-    input("Presione una tecla para volver al menu!")
+    input("Presione Enter para volver al menu!")
 
 
 def consultar_stock(conexion):
@@ -66,69 +66,70 @@ def consultar_stock(conexion):
         input("Presione una tecla para contiluar...")
 
 
-def alta_producto(conexion):
+def gestionar_producto(conexion):
     '''
-    Agrega una herramienta nueva al final del inventario.
-    Cualquier dato inválido lanza ValueError, que sube hasta main().
-    No agrega nada hasta que nombre y stock sean válidos.
+    Da de alta una herramienta nueva o actualiza el stock de una existente.
     '''
-    nombre = input('Nombre del nuevo producto: ').strip()
+    nombre = input('Nombre de la herramienta: ').strip()
     validar_nombre(nombre)
 
-    stock = convertir_entero(input('Stock inicial: '), 'El stock debe ser un número entero, sin letras ni decimales.')
-    validar_stock(stock)
-
-    agregar_herramienta(conexion, nombre, stock)
-    print(f'Producto "{nombre}" agregado con {stock} unidades.')
-    input("Presiones una tecla para volver al menu!")
-
-
-def actualizar_stock_producto(conexion):
-    '''
-    Registra una venta o un ingreso de unidades para una herramienta existente.
-    Los pasos van en orden y el stock se modifica recién al final.
-    Los ValueError suben hasta main().
-    '''
-    # 1. Inventario vacío
-    if len(listar_herramientas(conexion)) == 0:
-        print('Todavía no hay herramientas cargadas.')
-        input("Presione una tecla para volver al menu!")
-        return
-
-    # 2. Nombre
-    nombre = input('Nombre de la herramienta: ')
-    validar_nombre(nombre)
-
-    # 3. La herramienta debe existir
     producto = buscar_herramienta(conexion, nombre)
     if producto is None:
         print('Esa herramienta no existe en el inventario.')
-        input("Presione una tecla para volver al menu!")
+        if not confirmar('¿Desea darla de alta?'):
+            print('No se realizaron cambios.')
+            input("Presione Enter para volver al menu!")
+            return
+
+        stock = convertir_entero(
+            input('Stock inicial: '),
+            'El stock debe ser un número entero, sin letras ni decimales.'
+        )
+        validar_stock(stock)
+        agregar_herramienta(conexion, nombre, stock)
+        print(f'Producto "{nombre}" agregado con {stock} unidades.')
+        input("Presione Enter para volver al menu!")
         return
 
-    # 4. Tipo de movimiento (se compara como texto, sin int())
+    print(f"Stock actual de {producto['herramienta']}: {producto['cantidad']} unidades")
+    if not confirmar('¿Desea actualizar el stock?'):
+        print('No se realizaron cambios.')
+        input("Presione Enter para volver al menu!")
+        return
+
     print('Tipo de movimiento: 1. Venta  2. Ingreso')
     tipo = input('Elija el tipo: ').strip().lower()
     if tipo != '1' and tipo != 'venta' and tipo != '2' and tipo != 'ingreso':
         print('Tipo de movimiento inválido. Debe ser venta o ingreso.')
-        input("Presione una tecla para volver al menu!")
+        input("Presione Enter para volver al menu!")
         return
 
-    # 5. Unidades
     unidades = convertir_entero(input('Cantidad de unidades: '), 'Las unidades deben ser un número entero, sin letras ni decimales.')
     validar_entero_positivo(unidades, 'Las unidades')
 
-    # 6 y 7. Validar la venta y recién entonces modificar el stock
     if tipo == '1' or tipo == 'venta':
         if unidades > producto['cantidad']:
             raise ValueError('No hay stock suficiente para esa venta.')
         cantidad_actual = actualizar_stock(conexion, producto['id'], -unidades)
         print(f"Venta registrada. Stock de {producto['herramienta']}: {cantidad_actual}")
-        input("Presione una tecla para volver al menu!")
+        input("Presione Enter para volver al menu!")
     else:
         cantidad_actual = actualizar_stock(conexion, producto['id'], unidades)
         print(f"Ingreso registrado. Stock de {producto['herramienta']}: {cantidad_actual}")
-        input("Presione una tecla para volver al menu!")
+        input("Presione Enter para volver al menu!")
+
+
+def confirmar(mensaje):
+    '''
+    Solicita una respuesta afirmativa o negativa.
+    '''
+    while True:
+        respuesta = input(f'{mensaje} (s/n): ').strip().casefold()
+        if respuesta in ('s', 'si', 'sí'):
+            return True
+        if respuesta in ('n', 'no'):
+            return False
+        print('Respuesta inválida. Ingrese s o n.')
 
 
 def cargar_herramientas(conexion):

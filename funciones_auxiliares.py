@@ -25,8 +25,8 @@ def validar_opcion(opcion):
     '''
     Valida que la opcion del menu este dentro del rango requerido.
     '''
-    if opcion < 1 or opcion > 7:
-        raise ValueError('Opción fuera de rango (1 a 7).')
+    if opcion < 1 or opcion > 6:
+        raise ValueError('Opción fuera de rango (1 a 6).')
 
 
 def validar_stock(stock):
