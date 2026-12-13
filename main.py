@@ -50,7 +50,7 @@ def main():
                 print(f'Error: {e}')
     finally:
         conexion.close()
-    
+
     print('Programa finalizado. ¡Hasta luego!')
 
 
