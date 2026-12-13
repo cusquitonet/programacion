@@ -4,17 +4,6 @@ Colocamos estas funciones por separado ya que el mismo codigo se repetia en vari
 se mantiene lo mas limpio posible el codigo.
 '''
 
-def buscar_herramienta(inventario, nombre):
-    '''
-    Busca una herramienta por su nombre en la lista de herramientas.
-    Devuelve la herramienta si se encuentra, de lo contrario devuelve None.
-    '''
-    for producto in inventario:
-        if producto['herramienta'].strip().lower() == nombre.strip().lower():
-            return producto
-    return None
-
-
 def validar_nombre(nombre):
     '''
     Valida que el nombre de una herramienta no esté vacío.
@@ -23,12 +12,12 @@ def validar_nombre(nombre):
         raise ValueError("El nombre de la herramienta no puede estar vacío.")
 
 
-def validar_nombre_nuevo(inventario, nombre):
+def validar_nombre_nuevo(nombre, ya_existe):
     '''
-    Valida que el nombre de la herramienta no esté vacío y no exista en el inventario.
+    Valida que el nombre de la herramienta no esté vacío ni exista en la base de datos.
     '''
     validar_nombre(nombre)
-    if buscar_herramienta(inventario, nombre) is not None:
+    if ya_existe:
         raise ValueError("La herramienta ya existe!")
 
 
