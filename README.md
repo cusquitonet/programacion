@@ -1,12 +1,4 @@
-# TPI Programación 1: Sistema de Control de Inventario
-
-Trabajo Práctico Integrador de la Tecnicatura Universitaria en Programación a Distancia (UTN).
-
-- **Estudiantes:** Ahumada Cristian - Ahumada Tomas
-- **Profesor:** Rigoni Cinthia
-- **Tutor:** Zabala Martina
-- **Repositorio:** https://github.com/cusquitonet/programacion
-- **Video explicativo:** https://youtu.be/YW4W62ykZwo
+# Sistema de Control de Inventario
 
 ## Descripción
 
@@ -51,7 +43,3 @@ python main.py
 ```
 
 Los archivos `.py` deben estar en la misma carpeta. No hace falta instalar paquetes adicionales: SQLite forma parte de Python.
-
-## Restricciones del trabajo
-
-La información persistente se almacena en SQLite en lugar de una colección en memoria. Las validaciones y el menú conservan el funcionamiento del programa original.
